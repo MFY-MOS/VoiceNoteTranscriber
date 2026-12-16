@@ -10,6 +10,24 @@ import psutil
 from app.core import chunks, run, target
 
 
+def tree_rss(root: psutil.Process) -> int:
+    return sum(p.memory_info().rss for p in [root, *root.children(recursive=True)])
+
+
+def stop_tree(child: subprocess.Popen) -> None:
+    root = psutil.Process(child.pid)
+    descendants = root.children(recursive=True)
+    for proc in reversed(descendants):
+        try:
+            proc.kill()
+        except psutil.NoSuchProcess:
+            pass
+    if child.poll() is None:
+        child.kill()
+    _, alive = psutil.wait_procs(descendants, timeout=10)
+    assert not alive
+
+
 def make(p: Path) -> None:
     size = 10800 * 16000 * 2
     with p.open("wb") as f:
@@ -56,11 +74,11 @@ if __name__ == "__main__":
                 )
                 while child.poll() is None:
                     try:
-                        peak = max(peak, psutil.Process(child.pid).memory_info().rss)
+                        peak = max(peak, tree_rss(psutil.Process(child.pid)))
                     except psutil.NoSuchProcess:
                         break
                     if stage == "kill" and dest.with_suffix(".resume").exists():
-                        child.kill()
+                        stop_tree(child)
                         break
                     time.sleep(0.05)
                 code = child.wait()
@@ -76,4 +94,4 @@ if __name__ == "__main__":
                         dest.rename(dest.with_suffix(".saved"))
                     else:
                         assert data == resumed
-            assert peak < 3500000000
+            assert 100000000 < peak < 3500000000

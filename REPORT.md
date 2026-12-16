@@ -1,12 +1,12 @@
 # Development test report
 
-Release status — blocked pending Windows CI. The source package contains no setup executable, models or installer checksum. The .zip.sha256 alongside it identifies the source archive only.
+Initial Linux development report. Check GitHub Actions for later Windows results. The source package contains no setup executable, models or installer checksum. The .zip.sha256 alongside it identifies the source archive only.
 
 ## Linux checks
 
 | Check | Result |
 |---|---|
-| Python 3.11 and Qt offscreen | 36 passed in 28.32 s. Maximum sampled UI gap 113 ms. See evidence/linux-final.txt |
+| Python 3.11 and Qt offscreen | 41 passed in 19.96 s on the updated suite. Earlier run had 36 passes in 28.32 s. Maximum sampled UI gap 113 ms. See evidence/linux-final.txt |
 | Model acquisition | Both releases passed SHA256 verification via fetch.py |
 | CLI | Fast produced a readable English transcript for en_us-0.wav |
 | Core | Language boundary, filters, disk full, resume, read-only fallback, replacement, input rename, no source changes, lock and VAD routing tested |

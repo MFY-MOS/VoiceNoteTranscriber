@@ -29,7 +29,7 @@ Status is for the source snapshot. Done means the stated check ran here. Not don
 | 6. Real long audio, exact joins, CPU priority, memory, resume UI, ETA and sleep | Not done | See REPORT.md and TESTING.md |
 | 7. Named setup archive with parts, shortcuts, icon, version, size, stable AppId, uninstall | Not done | installer/voice.iss, package.ps1 pending |
 | 7. Hidden CLI | Not done on Windows | Linux CLI ran on a real English clip. Frozen exit codes untested |
-| 8. Complete build, packaging workflow and SHA256 upload | Not done | .github/workflows/build.yml prepared. No CI run |
+| 8. Complete build, packaging workflow and SHA256 upload | Not done | .github/workflows/build.yml prepared. See Actions history |
 | 9A. Public clips and generated format fixtures | Done on Linux for listed codecs | tests/data, test_format, test_amr and test_bad. No owner samples |
 | 9B. Tests for every requested UI and recognition behavior | Not done | See test inventory and timing limitations |
 | 9C–F. Accuracy, resource use, ETA, format robustness and performance | Not done | REPORT.md lists measurements and gaps |

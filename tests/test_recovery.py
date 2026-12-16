@@ -2,7 +2,7 @@ import sys
 import subprocess
 import time
 from app import core
-from tests.long_run import make
+from tests.long_run import make, stop_tree
 
 SCRIPT = """
 from app import core
@@ -32,7 +32,7 @@ def test_three_hour_recovery(tmp_path) -> None:
             assert child.poll() is None and time.monotonic() < deadline
             time.sleep(0.05)
     finally:
-        child.kill()
+        stop_tree(child)
         child.wait()
     assert not dest.exists()
     assert launch("continue").wait(timeout=180) == 0
@@ -41,3 +41,15 @@ def test_three_hour_recovery(tmp_path) -> None:
     dest.rename(dest.with_suffix(".old"))
     assert launch("full").wait(timeout=180) == 0
     assert dest.read_text("utf-8-sig").split("\n\n", 1)[1] == text
+
+
+def test_launcher_memory() -> None:
+    from tests.long_run import tree_rss
+    from types import SimpleNamespace
+
+    worker = SimpleNamespace(memory_info=lambda: SimpleNamespace(rss=900000000))
+    launcher = SimpleNamespace(
+        memory_info=lambda: SimpleNamespace(rss=4000000),
+        children=lambda recursive: [worker],
+    )
+    assert tree_rss(launcher) == 904000000

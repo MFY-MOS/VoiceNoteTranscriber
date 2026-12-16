@@ -22,3 +22,5 @@ Windows run 49895902677 passed 36 tests but Inno failed in ISPPBuiltins. Replace
 The original packaging test waited indefinitely for the entire child process tree and provided no per-command diagnostics. test_packaging_timeout first failed, then passed after limiting each process wait, reporting CPU and memory and capturing installer errors. Run packaging before benchmarks for faster diagnosis.
 
 Run 49905392756 captured an unhandled PyInstaller startup dialog from the pkg_resources runtime hook. Vendored jaraco.context required backports.tarfile. Pin the external wheel and explicitly collect the module. test_frozen_pkg_resources checks both. The installed CLI test remains the runtime gate.
+
+Windows venv launcher memory was about 4 MB despite a working model consuming hundreds of MB. The previous release check measured only the launcher. test_launcher_memory first failed, then passed after including all child processes. Kill the children too and require a plausible lower bound for the real speech memory measurement.

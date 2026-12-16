@@ -23,3 +23,6 @@ foreach ($file in @("release\$base.exe","artifacts\$base.zip")) {
   $hash = (Get-FileHash $file -Algorithm SHA256).Hash
   "$hash  $(Split-Path $file -Leaf)" | Set-Content "artifacts\$(Split-Path $file -Leaf).sha256" -Encoding ascii
 }
+Checked 7z t "artifacts\$base.zip"
+Get-Content "artifacts\$base.zip.sha256"
+Get-Content "artifacts\$base.exe.sha256"
