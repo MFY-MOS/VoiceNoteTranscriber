@@ -2,14 +2,14 @@
 [Setup]
 AppId={{F8A78E6C-49D1-4E40-BE3F-6E3E33DF5157}
 AppName={#Name}
-AppVersion={#Ver}
+AppVersion={#VoiceNoteVersion}
 DefaultDirName={localappdata}\Programs\{#Name}
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir=..\release
-OutputBaseFilename=VoiceNoteTranscriber-Setup-{#Ver}
+OutputBaseFilename=VoiceNoteTranscriber-Setup-{#VoiceNoteVersion}
 SetupIconFile=..\voice.ico
 UninstallDisplayIcon={app}\VoiceNoteTranscriber.exe
 Compression=zip/1

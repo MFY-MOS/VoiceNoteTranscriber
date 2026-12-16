@@ -43,3 +43,17 @@ def test_build_contract() -> None:
                 "from fetch import",
             )
         )
+
+
+def test_windows_compiler_arguments() -> None:
+    assert "/DVer=" not in Path("build.ps1").read_text()
+    assert "setuptools==80.9.0" in Path("requirements.txt").read_text()
+
+
+def test_speech_imports() -> None:
+    from faster_whisper import WhisperModel
+    import onnxruntime
+
+    assert (
+        WhisperModel and "CPUExecutionProvider" in onnxruntime.get_available_providers()
+    )
