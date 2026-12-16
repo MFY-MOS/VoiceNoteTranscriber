@@ -57,3 +57,8 @@ def test_speech_imports() -> None:
     assert (
         WhisperModel and "CPUExecutionProvider" in onnxruntime.get_available_providers()
     )
+
+
+def test_packaging_timeout() -> None:
+    script = Path("tests/package.ps1").read_text()
+    assert "WaitForExit(" in script and "-Wait -PassThru" not in script

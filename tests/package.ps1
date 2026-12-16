@@ -6,12 +6,39 @@ $exe="$folder\VoiceNoteTranscriber.exe"
 $state="$env:LOCALAPPDATA\VoiceNoteTranscriber"
 $reg='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{F8A78E6C-49D1-4E40-BE3F-6E3E33DF5157}_is1'
 function RunChecked($program,$parameters) {
- $job=Start-Process -FilePath $program -ArgumentList $parameters -Wait -PassThru
- if ($job.ExitCode -ne 0) {throw "$program failed $($job.ExitCode)"}
+ Write-Host "Starting $program $parameters"
+ $timer=[Diagnostics.Stopwatch]::StartNew()
+ $job=Start-Process -FilePath $program -ArgumentList $parameters -PassThru
+ while (-not $job.WaitForExit(15000)) {
+  $job.Refresh()
+  Write-Host "Still running $program after $($timer.Elapsed). CPU $($job.CPU), RSS $($job.WorkingSet64)"
+  if ($job.MainWindowTitle -or $timer.Elapsed.TotalMinutes -ge 8) {
+   Write-Host "Window title $($job.MainWindowTitle)"
+   if ($program -eq $exe) {
+    Add-Type -AssemblyName UIAutomationClient
+    Add-Type -AssemblyName UIAutomationTypes
+    $root=[System.Windows.Automation.AutomationElement]::FromHandle($job.MainWindowHandle)
+    if ($root) {
+     $nodes=$root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
+     foreach($node in $nodes) { Write-Host $node.Current.Name }
+    }
+   }
+   if ($timer.Elapsed.TotalMinutes -ge 8 -or $program -eq $exe) {
+    $job.Kill($true)
+    throw "Unexpected dialog or timeout during $program"
+   }
+  }
+ }
+ if ($job.ExitCode -ne 0) {
+  if (Test-Path "$state\errors.log") { Get-Content "$state\errors.log" -Tail 4 }
+  if (Test-Path "$env:RUNNER_TEMP\setup.log") { Get-Content "$env:RUNNER_TEMP\setup.log" -Tail 12 }
+  throw "$program failed $($job.ExitCode)"
+ }
+ Write-Host "Completed $program in $($timer.Elapsed)"
 }
 if ((Test-Path $folder) -or (Test-Path $state)) {throw 'Use a clean disposable runner'}
 $flags='/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER'
-RunChecked $setup $flags
+RunChecked $setup "$flags /LOG=`"$env:RUNNER_TEMP\setup.log`""
 $env:HTTP_PROXY=$env:HTTPS_PROXY=$env:ALL_PROXY='http://127.0.0.1:9'
 $rule="Voice test $([guid]::NewGuid())"
 New-NetFirewallRule -DisplayName $rule -Direction Outbound -Program $exe -Action Block | Out-Null
@@ -28,7 +55,7 @@ try {
  }
  $hashes=(Get-ChildItem $out,tests\data -File | Get-FileHash).Hash
  'test' | Set-Content "$state\options.ini"
- RunChecked $setup $flags
+ RunChecked $setup "$flags /LOG=`"$env:RUNNER_TEMP\setup.log`""
  if ((Get-Content "$state\options.ini") -ne 'test') {throw 'Options lost'}
  RunChecked "$folder\unins000.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
  Start-Sleep 3
