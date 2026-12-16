@@ -20,3 +20,5 @@ High — a benchmark switching from Accurate to Fast in one process exceeded 3.5
 Windows run 49895902677 passed 36 tests but Inno failed in ISPPBuiltins. Replaced the Ver preprocessor definition with VoiceNoteVersion. Windows CTranslate2 also failed to import pkg_resources with setuptools 84. Pinned setuptools 80.9.0. Added compiler contract and speech import checks.
 
 The original packaging test waited indefinitely for the entire child process tree and provided no per-command diagnostics. test_packaging_timeout first failed, then passed after limiting each process wait, reporting CPU and memory and capturing installer errors. Run packaging before benchmarks for faster diagnosis.
+
+Run 49905392756 captured an unhandled PyInstaller startup dialog from the pkg_resources runtime hook. Vendored jaraco.context required backports.tarfile. Pin the external wheel and explicitly collect the module. test_frozen_pkg_resources checks both. The installed CLI test remains the runtime gate.

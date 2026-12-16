@@ -62,3 +62,8 @@ def test_speech_imports() -> None:
 def test_packaging_timeout() -> None:
     script = Path("tests/package.ps1").read_text()
     assert "WaitForExit(" in script and "-Wait -PassThru" not in script
+
+
+def test_frozen_pkg_resources() -> None:
+    assert "backports.tarfile==1.2.0" in Path("requirements.txt").read_text()
+    assert "--hidden-import backports.tarfile" in Path("build.ps1").read_text()

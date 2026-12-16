@@ -12,7 +12,7 @@ $env:QT_QPA_PLATFORM='offscreen'
 Checked $python -m pytest -q tests
 Checked $python -m ruff check app tests main.py fetch.py notices.py
 Remove-Item Env:QT_QPA_PLATFORM
-Checked $python -m PyInstaller --clean --noconfirm --onedir --windowed --name VoiceNoteTranscriber --icon voice.ico --collect-all faster_whisper --collect-all ctranslate2 --collect-all onnxruntime --collect-all av --copy-metadata faster-whisper main.py
+Checked $python -m PyInstaller --clean --noconfirm --onedir --windowed --hidden-import backports.tarfile --name VoiceNoteTranscriber --icon voice.ico --collect-all faster_whisper --collect-all ctranslate2 --collect-all onnxruntime --collect-all av --copy-metadata faster-whisper main.py
 $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 $version = (Get-Content version.txt -Raw).Trim()
 Checked $compiler "/DVoiceNoteVersion=$version" installer\voice.iss
