@@ -1,6 +1,6 @@
 # Voice Note Transcriber
 
-Windows 10 and 11 x64. This source package is a development build. See ACCEPTANCE.md before relying on it.
+Windows 10 and 11 x64. [Download Windows-Setup](https://github.com/MFY-MOS/VoiceNoteTranscriber/actions/runs/49907096921/artifacts/17053000027) (4.86 GB). Sign into GitHub to download the artifact. It expires on March 16, 2027. The installed app needs no account. [Checksums](SHA256SUMS.txt) · [Windows report](REPORT.md). See ACCEPTANCE.md before relying on it.
 
 ## Install a verified build
 

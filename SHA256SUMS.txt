@@ -1,0 +1,3 @@
+e85ec763f23f5d133e2ebd443cecbd4e13ce22e88c2f99a20a0d2ecc1bebf8c3  Windows-Setup.zip
+842e2d52c0c2bad0739058a0ab4e9b8424f23589fe423b3aeed6ccf61a98c2f0  VoiceNoteTranscriber-Setup-1.0.0.zip
+01ec1d495167413dd1fcafc27b6aa2e5d303b37dd4a419c206147e77bdf694a3  VoiceNoteTranscriber-Setup-1.0.0.exe

@@ -9,7 +9,7 @@
 
 ## Open release risks
 
-High — Windows packaging, offline install and removal are unverified. There is no release candidate.
+Windows packaging, blocked-network CLI, reinstall and removal passed in run 49907096921. Clean disconnected desktop checks remain.
 
 Medium — real mixed speech, non-tonal music, deep sleep, locked files and sustained memory need more testing. Hard cuts can lose words. Automatic filtering can remove valid repeated words. An interrupted re-transcription can require another confirmation. Owner recordings were not supplied.
 Read-only folders with identically named files shared a destination. test_fallback_collision reproduced it. A stable source folder hash now prefixes fallback names.

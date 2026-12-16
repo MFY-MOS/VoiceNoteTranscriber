@@ -1,3 +1,19 @@
+# Windows build report
+
+[Windows run 49907096921](https://github.com/MFY-MOS/VoiceNoteTranscriber/actions/runs/49907096921) passed at source commit 2c0b40b. [Download the installer package](https://github.com/MFY-MOS/VoiceNoteTranscriber/actions/runs/49907096921/artifacts/17053000027) and verify [SHA256SUMS.txt](SHA256SUMS.txt). The inner ZIP is 4,863,145,469 bytes. The workflow tested archive integrity and ran 41 passing pytest tests, with one warning. Ruff passed.
+
+The installed CLI processed five clips under an outbound firewall block. In-place reinstall preserved a settings file. Silent uninstall removed the checked folders and uninstall key. Audio and transcript hashes matched. The firewall covered transcription after installation. A clean offline Windows 10 and 11 desktop installation and GUI startup timing still need manual checks.
+
+| Mode | Urdu errors on 487 characters | Seconds per audio minute |
+|---|---:|---:|
+| Fast | 37 (7.60%) | 210 |
+| Accurate | 38 (7.80%) | 296 |
+| Accurate with translation | 38 (7.80%) | 349 |
+
+[Per-clip measurements](evidence/windows.jsonl) use three Google FLEURS clips per language. The first two speed rows cover nine clips each, including model startup. Translation used the three Urdu clips with the model already loaded. The error rate scores Urdu output only. English translations were present but their meaning was not graded. Both models returned Latin letters for English and Urdu script for Urdu and Punjabi. No private or mixed-language recordings were available.
+
+The three-hour Fast fixture contained two short clips separated by silence. The process tree was killed after a checkpoint. Resuming took 40.22 seconds and an uninterrupted pass took 63.64 seconds. Transcript bodies matched. Peak sampled process tree RSS was 2,055,389,184 bytes. This does not establish memory use or ETA for continuous speech or two loaded models. See [owner checks](TESTING.md).
+
 # Development test report
 
 Initial Linux development report. Check GitHub Actions for later Windows results. The source package contains no setup executable, models or installer checksum. The .zip.sha256 alongside it identifies the source archive only.
