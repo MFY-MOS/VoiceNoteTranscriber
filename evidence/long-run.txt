@@ -1,0 +1,4 @@
+kill -9 142.28625869300004 1821347840
+continue 0 171.001470401 1847357440
+full 0 213.0691927779999 1847357440
+PASS. Exit 0. Transcript bodies matched and peak sampled child RSS stayed below 3500000000 bytes.

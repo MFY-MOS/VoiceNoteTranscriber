@@ -1,0 +1,18 @@
+# Regression log
+
+| Symptom | Cause | Change | Evidence |
+|---|---|---|---|
+| CLI and GUI failed at startup | PySide6 requires a timeout in tryLock | Pass zero milliseconds | test_cli_lock failed with TypeError before the change and passed afterwards |
+| Stop during initial long chunk left no partial file | Initial write happened after the first chunk | Write a partial header before decoding | test_stop_first_chunk failed then passed |
+| UI timer missed 200 ms during stress | Repeated table work and CPU contention on a quota-limited host | Replaced cell widgets with text links and reduced updates per tick | test_window has both passes and failures. Keep open pending reliable Windows results |
+| PyAV 14.4.0 installation attempted a source build | No suitable wheel on test host | Use 14.2.0 | Linux wheel installed. Format tests passed |
+
+## Open release risks
+
+High — Windows packaging, offline install and removal are unverified. There is no release candidate.
+
+Medium — real mixed speech, non-tonal music, deep sleep, locked files and sustained memory need more testing. Hard cuts can lose words. Automatic filtering can remove valid repeated words. An interrupted re-transcription can require another confirmation. Owner recordings were not supplied.
+Read-only folders with identically named files shared a destination. test_fallback_collision reproduced it. A stable source folder hash now prefixes fallback names.
+Resume ETA counted previously saved audio as newly processed. test_resume_eta failed before the fix. A resume notification now lets the worker exclude completed audio from its speed calculation.
+
+High — a benchmark switching from Accurate to Fast in one process exceeded 3.5 GB RSS with both models retained. The three-hour Fast-only run stayed below the limit. Consider unloading inactive weights or translating in a second pass. Both need additional timing and resume tests.

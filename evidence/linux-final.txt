@@ -1,0 +1,4 @@
+...................................This plugin does not support propagateSizeHints()
+Maximum timer gap 0.11281393599983858
+.
+36 passed in 28.32s

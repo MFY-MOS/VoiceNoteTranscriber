@@ -1,0 +1,4 @@
+{"file": "ur_pk-1.wav", "mode": "Accurate", "translation": true, "english_words": 17, "seconds": 269.0623394050001, "audio": 6.24, "errors": 8, "chars": 100, "bad": false, "urdu": true, "rss": 2394050560}
+{"file": "ur_pk-2.wav", "mode": "Accurate", "translation": false, "english_words": 0, "seconds": 168.36817688100018, "audio": 12.12, "errors": 18, "chars": 199, "bad": false, "urdu": true, "rss": 2590920704}
+{"file": "ur_pk-0.wav", "mode": "Accurate", "translation": false, "english_words": 0, "seconds": 170.626091265, "audio": 12.24, "errors": 12, "chars": 188, "bad": false, "urdu": true, "rss": 2590851072}
+{"file": "pa_in-1.wav", "mode": "Fast", "translation": false, "english_words": 0, "seconds": 68.47349403099997, "audio": 10.32, "errors": 105, "chars": 122, "bad": false, "urdu": true, "rss": 4235489280}
