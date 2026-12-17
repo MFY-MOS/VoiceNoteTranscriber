@@ -8,7 +8,7 @@ import subprocess
 for mode, (url, files) in json.loads(Path("models.json").read_text()).items():
     if __import__("sys").argv[1:] and mode != __import__("sys").argv[1]:
         continue
-    folder = Path("models") / mode
+    folder = Path("reference") / "models" / mode
     folder.mkdir(parents=True, exist_ok=True)
     for name, digest in files.items():
         path = folder / name

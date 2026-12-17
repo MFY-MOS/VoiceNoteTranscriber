@@ -1,4 +1,6 @@
+import hashlib
 import json
+from app import core
 import time
 import re
 import sys
@@ -18,6 +20,9 @@ def edits(a: str, b: str) -> int:
 
 
 if __name__ == "__main__":
+    if "--reference" in sys.argv:
+        sys.argv.remove("--reference")
+        core.ROOT = Path("reference").resolve()
     for mode in sys.argv[1:] or ["Fast", "Accurate", "Translation"]:
         errors = chars = 0
         total = elapsed = 0.0
@@ -55,6 +60,9 @@ if __name__ == "__main__":
                 json.dumps(
                     dict(
                         mode=mode,
+                        fingerprint=hashlib.sha256(
+                            json.dumps(texts, ensure_ascii=False).encode()
+                        ).hexdigest(),
                         file=p.name,
                         seconds=round(sec, 2),
                         audio=len(x) / 16000,
