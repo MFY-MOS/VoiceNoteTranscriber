@@ -1,0 +1,73 @@
+name: Smaller Windows downloads
+on:
+  push:
+    branches: [download/parts-1.1.0]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and split existing installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 50132535497 -R "$GITHUB_REPOSITORY" -n Windows-Setup -D original
+          mv original/VoiceNoteTranscriber-Setup-1.1.0.zip Setup.zip
+          echo '2fae9c4137b070b1b5db20d1163a2ae497e9f33e6f3f4164aeca09693be49cd4  Setup.zip' | sha256sum -c -
+          unzip -tq Setup.zip
+          split -b 256M --numeric-suffixes=1 -a 3 Setup.zip Setup.zip.
+          sha256sum Setup.zip.??? | tee parts.sha256
+          cat Setup.zip.??? | cmp Setup.zip -
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: Setup.zip.001
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: Setup.zip.002
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: Setup.zip.003
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: Setup.zip.004
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: Setup.zip.005
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: Setup.zip.006
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: Setup.zip.007
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: Setup.zip.008
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: Setup.zip.009
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: Setup.zip.010
+          if-no-files-found: error
